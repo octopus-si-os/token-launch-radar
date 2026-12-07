@@ -3,87 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — Dual-OOS Pre-Token Valuation &amp; Costed Farm Desk</title>
+<title>Token Launch Radar — Pre-Token Valuation &amp; Costed Farm Desk</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="shell" id="app-shell">
- <header class="masthead">
-  <div>
-   <div class="eyebrow">DEFILLAMA SNAPSHOT · <span id="meta-asof">2026-11-14</span> · DUAL OOS ZERO-HARDCODING MODEL</div>
-   <h1 class="title">Token Launch Radar</h1>
-   <p class="subtitle">Odds-weighted launch valuation (Huber IRLS × L2-Logit peer parity), dual OOS ablation, 200x bootstrap bands, and costed Net $/hr farm plans.</p>
-  </div>
-  <div class="telemetry-grid" id="model-telemetry"></div>
- </header>
-
- <div class="selfcheck-bar" id="selfcheck-bar" role="status"></div>
- <section class="accounting-bar" id="accounting-bar" aria-label="758-protocol accounting"></section>
-
- <section class="evidence-strip">
-  <article class="card chart-card">
-   <div class="card-head">
+<div class="shell">
+  <header class="mast">
     <div>
-     <h2>Size Curve: Log-TVL vs Implied Launch Value</h2>
-     <p class="card-sub">128 tokenized peers anchor the Huber curve (P10-P90 band); 174 clean pre-token targets plotted.</p>
+      <div class="ey">DEFILLAMA SNAPSHOT · <span id="meta-asof"></span> · HUBER IRLS + L2-LOGIT</div>
+      <div class="trow"><h1 class="ttl">Token Launch Radar</h1><span class="ppill" id="parity-pill"></span></div>
     </div>
-    <div class="legend">
-     <span><i class="dot dot-wl"></i>Watchlist (40)</span>
-     <span><i class="dot dot-early"></i>Early (134)</span>
-     <span><i class="dot dot-peer"></i>Peers (128)</span>
-    </div>
-   </div>
-   <div class="chart-wrap" id="scatter-wrap"></div>
-  </article>
-  <article class="card evidence-card">
-   <div class="card-head">
-    <div>
-     <h2>Dual Held-Out Validation &amp; Ablation</h2>
-     <p class="card-sub">Only terms improving both LOOCV and 5-Fold OOS are kept.</p>
-    </div>
-    <span class="pill-note">0 Ad-Hoc Tilts</span>
-   </div>
-   <div id="model-evidence"></div>
-  </article>
- </section>
+    <div class="tgrid" id="model-telemetry"></div>
+  </header>
 
- <section class="controls card" aria-label="Filters and sorting">
-  <div class="controls-row">
-   <label class="field search-field"><span>Search</span><input id="f-search" type="search" placeholder="Protocol, sector, or chain..." autocomplete="off"></label>
-   <div class="field"><span>Universe</span><div class="seg" id="f-bucket" role="group"><button type="button" data-bucket="all" class="active">All <b id="cnt-all">174</b></button><button type="button" data-bucket="watchlist">Watchlist <b id="cnt-wl">40</b></button><button type="button" data-bucket="early">Early <b id="cnt-early">134</b></button></div></div>
-   <div class="field"><span>Verdict (@ $5k)</span><div class="seg" id="f-verdict" role="group"><button type="button" data-verdict="all" class="active">All</button><button type="button" data-verdict="FARM">FARM <b id="cnt-farm">0</b></button><button type="button" data-verdict="WATCH">WATCH <b id="cnt-watch">0</b></button><button type="button" data-verdict="WAIT">WAIT <b id="cnt-wait">0</b></button></div></div>
-   <label class="field"><span>Category</span><select id="f-category"><option value="all">All</option></select></label>
-   <label class="field"><span>Chain</span><select id="f-chain"><option value="all">All</option></select></label>
-   <label class="field"><span>Sort By</span><select id="f-sort"><option value="rank">E[Launch Val]</option><option value="net_hr">Net $/hr</option><option value="launch">Launch P50</option><option value="parity">P(token)</option><option value="tvl">TVL</option><option value="change_7d">7d Growth</option><option value="age">Runway</option></select></label>
-  </div>
-  <div class="active-bar" id="active-bar"><div class="active-summary" id="active-summary"></div><div class="active-pills" id="active-pills"></div></div>
- </section>
+  <nav class="lbar" aria-label="Universe lanes">
+    <div class="ltabs" id="lane-tabs">
+      <button data-lane="pre_token" class="lbtn active">Pre-Token Radar <b id="lcnt-pre">0</b></button>
+      <button data-lane="comps" class="lbtn">Live Comps <b id="lcnt-comps">0</b></button>
+      <button data-lane="quarantined" class="lbtn">Quarantined <b id="lcnt-quar">0</b></button>
+      <button data-lane="tokenized_other" class="lbtn">Other Tok <b id="lcnt-other">0</b></button>
+      <button data-lane="audit" class="lbtn laud">Model Audit &amp; Ablation</button>
+    </div>
+    <div class="rec" id="reconcile-strip"></div>
+  </nav>
 
- <main class="workspace" id="workspace">
-  <section class="card board-panel">
-   <div class="table-wrap">
-    <table class="board-table">
-     <thead><tr>
-      <th class="sortable" data-sort="rank">Rank <span class="th-sub">Boot 80%</span></th>
-      <th>Protocol <span class="th-sub">Sector · Primary Chain</span></th>
-      <th class="num sortable" data-sort="tvl">TVL &amp; 7d <span class="th-sub">Snapshot USD</span></th>
-      <th class="col-age num sortable" data-sort="age">Runway <span class="th-sub">No-Token Age</span></th>
-      <th class="num sortable" data-sort="rank">E[Launch Val] <span class="th-sub">Launch P50 · P10-P90</span></th>
-      <th class="num sortable" data-sort="parity">P(token) <span class="th-sub">L2 Logit</span></th>
-      <th class="num sortable" data-sort="net_hr">Farm Verdict <span class="th-sub" id="th-ticket-sub">$5k · 180d · $25/hr</span></th>
-      <th class="col-act">Detail</th>
-     </tr></thead>
-     <tbody id="board-body"></tbody>
-    </table>
-   </div>
+  <section class="ctrl card" id="controls-bar">
+    <div class="crow">
+      <label class="fld sf"><span>Search</span><input id="f-search" type="search" placeholder="Protocol, sector, chain, reason..."></label>
+      <div class="fld pre-only"><span>Bucket</span><div class="seg" id="f-bucket">
+        <button data-bucket="all" class="active">All <b id="cnt-all">0</b></button>
+        <button data-bucket="watchlist">WL <b id="cnt-wl">0</b></button>
+        <button data-bucket="early">Early <b id="cnt-early">0</b></button>
+      </div></div>
+      <div class="fld pre-only"><span>Verdict</span><div class="seg" id="f-verdict">
+        <button data-verdict="all" class="active">All</button>
+        <button data-verdict="FARM">FARM <b id="cnt-farm">0</b></button>
+        <button data-verdict="WATCH">WATCH <b id="cnt-watch">0</b></button>
+        <button data-verdict="WAIT">WAIT <b id="cnt-wait">0</b></button>
+      </div></div>
+      <label class="fld"><span>Category</span><select id="f-category"></select></label>
+      <label class="fld"><span>Chain</span><select id="f-chain"></select></label>
+      <label class="fld pre-only"><span>Sort</span><select id="f-sort">
+        <option value="rank">E[Launch Val]</option><option value="net_hr">Net $/hr</option>
+        <option value="launch">Launch P50</option><option value="parity">P(token)</option>
+        <option value="tvl">TVL</option><option value="change_7d">7d Growth</option><option value="age">Runway</option>
+      </select></label>
+    </div>
+    <div class="wirow pre-only">
+      <span class="wtag">WHAT-IF</span>
+      <label class="wctl"><span>Capital <b id="wi-cap-val">$10k</b></span><input id="wi-cap" type="range" min="1000" max="50000" step="1000" value="10000"></label>
+      <label class="wctl"><span>Horizon <b id="wi-hor-val">180d</b></span><input id="wi-hor" type="range" min="60" max="365" step="15" value="180"></label>
+      <label class="wctl"><span>Gas <b id="wi-gas-val">1.0x</b></span><input id="wi-gas" type="range" min="0.5" max="3" step="0.5" value="1"></label>
+      <label class="wctl"><span>Rate <b id="wi-rate-val">$25/hr</b></span><input id="wi-rate" type="range" min="10" max="100" step="5" value="25"></label>
+      <div class="ameta"><span id="active-summary"></span><span class="apills" id="active-pills"></span></div>
+    </div>
+    <div class="lsum" id="lane-summary-row" hidden></div>
   </section>
-  <aside class="card detail-drawer" id="detail-drawer" aria-label="Protocol detail" hidden><div id="detail-content"></div></aside>
- </main>
 
- <footer class="foot">
-  <span>"Records no token" reflects DefiLlama's snapshot (gecko_id &amp; symbol null), not proof no token exists. Values and Net $/hr are empirical estimates from 128 peers.</span>
-  <span>Deterministic Node 22 · Offline</span>
- </footer>
+  <main class="ws" id="workspace">
+    <section class="card bpan">
+      <div class="tw"><table class="btbl"><thead id="board-head"></thead><tbody id="board-body"></tbody></table></div>
+    </section>
+    <aside class="card ddr" id="detail-drawer" hidden><div id="detail-content"></div></aside>
+  </main>
+
+  <section class="aview" id="audit-view" hidden></section>
+
+  <footer class="foot">
+    <span>&ldquo;Records no token&rdquo; reflects DefiLlama&rsquo;s snapshot (gecko_id &amp; symbol null), not proof no token exists. Peer estimates only.</span>
+    <span id="foot-hash"></span>
+  </footer>
 </div>
 <script src="../data.js"></script>
 <script src="engine.js"></script>
